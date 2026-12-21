@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: argo-bot-beta-hub
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: HUB_BASE_URL
+        sync: false
+      - key: BETA_SHARED_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: TWITCH_CLIENT_ID
+        sync: false
+      - key: TWITCH_CLIENT_SECRET
+        sync: false
+      - key: DOWNLOAD_URL
+        sync: false
+      - key: AI_MAX_PER_MINUTE
+        value: "80"

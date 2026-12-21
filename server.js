@@ -77,6 +77,7 @@ function createHubApp(options = {}) {
   .steps li { margin:4px 0; }
   .btn { display:inline-block; margin-top:10px; padding:10px 18px; border-radius:10px; font-weight:700; text-decoration:none; color:#fff; background:#3b2f66; }
   .btn.primary { background:linear-gradient(135deg, #ff2fa6, #7b4dff); }
+  .btn.secondary { background:#2a2150; border:1px solid #5a49a0; }
   .pending { display:inline-block; margin-top:10px; color:#ffd166; font-weight:600; }
   code { background:#120e22; padding:2px 6px; border-radius:6px; }
   footer { margin-top:26px; color:#978cb8; font-size:13px; text-align:center; }
@@ -84,6 +85,11 @@ function createHubApp(options = {}) {
 <main>
   <h1>Argo-Bot Beta</h1>
   <p class="sub">Beta cerrada para amigos de Argo · Closed beta for Argo's friends</p>
+  <div class="card">
+    <h2>Demo en el navegador · Browser demo</h2>
+    <p>Mira cómo se ve Argo-Bot y toca el panel con datos de ejemplo, sin instalar nada. Es una demo: no conecta canales reales.</p>
+    <a class="btn secondary" href="https://argo-bot-beta-demo-gxnnma.freebuff.site">Abrir la demo del panel</a>
+  </div>
   <div class="card">
     <h2>1. Descarga la app · Download the app</h2>
     <p>Argo-Bot funciona en tu PC con TikTok, Kick y Twitch. La IA y la conexión de Twitch ya están incluidas: no necesitas claves.</p>
@@ -102,6 +108,8 @@ function createHubApp(options = {}) {
 </main>
 </html>`);
   });
+
+  app.get('/demo', (_req, res) => res.redirect(302, 'https://argo-bot-beta-demo-gxnnma.freebuff.site'));
 
   app.get('/download', (_req, res) => {
     if (!downloadUrl) return res.status(404).type('text').send('Download link is not ready yet.');

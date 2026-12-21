@@ -1,0 +1,16 @@
+{
+  "name": "argo-bot-beta-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Beta hub for Argo-Bot friends: shared AI proxy and Twitch login callback",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
